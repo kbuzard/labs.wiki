@@ -49,7 +49,7 @@ contains 5 variables: year, id, facility, field, subfield.
 
 This only contains year 1997 and is from Ivan Png's website.
 
-The website has 4 1989 files:
+The website has 4 1989 files (saved in the 1989 folder):
 
 -   field1989_orig.dta - field_name, subfield_name, field, subfield, id, id_letter, id_num, facy, hitech, submulti.
 
@@ -61,7 +61,7 @@ The website has 4 1989 files:
 
 I think field.dta is created by taking the respective year's raw.dta and some how adding the variable, year and merging the id name and letter together. Not sure how to do this in Stata.
 
-> commented out because it is not used to create cattLabs97.csv
+> commented out because it is not used to create cattLabs97.csv 
 
 #### Labs1998.csv (line 18)
 

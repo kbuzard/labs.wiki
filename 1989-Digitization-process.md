@@ -37,9 +37,7 @@ To get Address_Id to work for the 1989 data, I need the 1989 equivalent for catt
 
 Contains 18 variables: Parent ID (new) *(referring to parent facility)*, year, parent ID (Cattell original) *(referring to pdf scans parent facility ID)*, Parent name, Facility name, Facility ID (Cattell original) *(referring to pdf scans facility ID)*, Facility ID (new), zipcode *(the zipcode the facility is in)*, Facility level, user, prof, doct, tech, parent name (alternative 2), parent name (alternative 3), parent name (alternative 4), state.
 
-I checked the contents and it is all for the year 1997. **I need to find the 1989 equivalent**
-
-This file was taken from Ivan Png's website.
+This file was taken from Ivan Png's website. I checked the contents and the file did not have any 1989 data. 
 
 > the 1988 data in cattell-all.dta is the equivalent to the 1989 data. Code is changed to filter out all data pertaining to 1988. This was checked by opening up and matching the 1989 pdf to the 1988 cattell-all.dta data.
 
@@ -65,7 +63,7 @@ I think field.dta is created by taking the respective year's raw.dta and some ho
 
 #### Labs1998.csv (line 18)
 
-This data came from the work on the published paper.
+This data came from the work on prof. Buzard's published paper.
 
 **Lines 20-22** sets the local variables
 
@@ -75,7 +73,7 @@ This data came from the work on the published paper.
 
 > Background on *cattel_corr_list.dta* - Antonio found some mistakes in Ivan Png's original data. Png had an RA (Xi Xiong, xx646\@nyu.edu) fix it and emailed this file on 2/14/2021.
 
-In 1989 there were no corrected data therefore this section is not needed.
+In 1989 there were no corrected data therefore this section and all sections dealing with cattel_corr is not necessary but if ran does not harm the outcome.
 
 **Line 25**
 

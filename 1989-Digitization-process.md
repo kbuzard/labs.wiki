@@ -158,3 +158,35 @@ I stopped at line 142 after cattLabs89 was created because the rest of the scrip
 -   cattLabs89 - created but empty (read in at line 93)
 
 -   OCR_Result.txt = 1989_OCR_Digitized
+
+### Line 13-90
+
+**Line 13- 17**
+
+This loop is a helper function that determines if the ID within the string form the extracted data is an HQ.
+
+This loop uses the bool() function that returns the boolean (data type: 1 = True, 0= false) value of a specific function. In this function it ask python to search the data for expression patterns and hold it if it is there.
+
+[A-Z]{1} - matches any alphabet from a to z to it's left one time
+
+[0-9]{1} - matches any number 0-9 to it's left one time
+
+[0-9]{1,0} - matches any number 0-9, 0 to 1 times.
+
+searched expressions could include A1 or A12
+
+[regex cheat sheet](https://www.dataquest.io/wp-content/uploads/2019/03/python-regular-expressions-cheat-sheet.pdf)
+
+**Line 19 - 26**
+
+This loop is a helper function that takes a string from the extracted data and update its identification code if it is not an HQ.
+
+This function is tell python to search for data in the string that has a single ., a number from 1-9, and a following number 0-9. If this is identified then it tells python to fix the code by returning a copy of the string with leading characters removed and if the data does not fit the search criteria then to return the same.
+
+Searched expressions could include .1, .10, .12, ...
+
+**Line 28-34**
+
+This loop is a helper function for turning facility names into a regex used to find addresses.
+
+**Line 36-46**

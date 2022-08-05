@@ -43,6 +43,8 @@ This file was taken from Ivan Png's website. I checked the contents and the file
 
 #### field.dta (line 17)
 
+> commented out because it is not used to create cattLabs97.csv 
+
 contains 5 variables: year, id, facility, field, subfield.
 
 This only contains year 1997 and is from Ivan Png's website.
@@ -57,12 +59,10 @@ The website has 4 1989 files (saved in the 1989 folder):
 
 -   field1989.xlsx - Field, subfield, id1, id2
 
-I think field.dta is created by taking the respective year's raw.dta and some how adding the variable, year and merging the id name and letter together. Not sure how to do this in Stata.
-
-> commented out because it is not used to create cattLabs97.csv 
 
 #### Labs1998.csv (line 18)
 
+This line was commented out because it's never used again. 
 This data came from the work on prof. Buzard's published paper.
 
 **Lines 20-22** sets the local variables
@@ -155,7 +155,7 @@ I stopped at line 142 after cattLabs89 was created because the rest of the scrip
 
 ### Inputs
 
--   cattLabs89 - created but empty (read in at line 93)
+-   cattLabs89 - created and saved in the 1989 folder
 
 -   OCR_Result.txt = 1989_OCR_Digitized
 

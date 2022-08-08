@@ -190,3 +190,61 @@ Searched expressions could include .1, .10, .12, ...
 This loop is a helper function for turning facility names into a regex used to find addresses.
 
 **Line 36-46**
+his loop is a helper function to see if an ID at a certain position is the ID that should be at that position. The id_check function sees what of the three possible ID forms the ID is in and returns 0 1 2 to mark the form.
+
+The function is telling python to search for any phrase that has any letter A - Z followed by 1 to 4 numbers ranging from 0 to 9 followed by a "." and 1 to 3 numbers ranging from 0 to 9. Then for these phrases return back the marker 0. The 0 marks the IDs of the form (letter)(number)(decimal point)(number). I assume the phrases could look like A12.3, A0123.021, etc.
+
+Then the function tells python to search for one letter A-Z followed by 1 to 3 numbers ranging from 0-9. Then for these phrases return back the marker 1. The 1 marks the IDs of the form (letter)(number).
+
+The the function asks for all other phrases that do not match the first two to be returned as 2.
+
+**Line 49 - 79**
+
+The function check_order sees if x id inputted is either the same letter with number being either +1 or +.1 or different letter with number 1 as y id inputted.
+
+The first part of this function defies x_num, y_num, x_letter, y_letter, x_num_int, and y_num_int:
+
+-   x_letter = all of the b values of the ordered pairs using the definition (a, b)
+
+-   y_letter = all of the a values of the ordered pairs using the definition (a, b)
+
+-   x_num = takes elements 1 to the end of the list (guess)
+
+-   y_num = takes all elements before 1 (guess)
+
+-   x_num_int = turns x_num into integers
+
+-   y_num_int = turns y_num into integers
+
+the function then tells python that if x_letter = y_letter
+
+.... WILL COME BACK
+
+**Line 83 - 90**
+
+This function, make_id, takes a string that should be in cattell ID form and returns what would be an appropriate sequentially next id.
+
+make_id tells python to search for IDs of the form (letter)(number)(decimal point)(number) (same as form 0). x_dec =
+
+.... WILL COME BACK
+
+
+### Line 92- 94
+
+imports in cattLabs89.csv and reads it in as a data frame called cattLabs89 (11072, 20)
+
+### Line 97 - 110
+
+creates a data frame with facility names and Buzard et al (2017) IDS AND drop those not doing research.
+
+This cluster of code removes 16 columns 'newid','year','id','cmpy1','facility','facy_newid','state','zipcode','level','prof','doct','tech','cmpy2','cmpy3','cmpy4','state_code'. Then it keeps coor_id, Facility_name, user, and BuzID.
+
+This data frame is then exported to pngCatIDList89.csv in the 1989 folder.
+
+### Line 114 - 117
+
+This section imports text output from the OCR program.
+
+Python first reads in the 1989_OCR_Digitized.txt from the 1989 folder and assigns it to the name text_path
+
+received an error will come back to this tomorrow

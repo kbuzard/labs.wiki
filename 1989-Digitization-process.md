@@ -216,9 +216,9 @@ The first part of this function defies x_num, y_num, x_letter, y_letter, x_num_i
 
 -   y_num_int = turns y_num into integers
 
-the function then tells python that if x_letter = y_letter
+the function then tells python that if x_letter = y_letterand if there is a "." in the string of x and in the string of y then construct x_dec by splitting the string when the point is found and move one space to the left (or -1) and transform the into numbers. If x_dec is equal to y_dec +1 then, good_form is true. If it is not then good_form = false.
 
-.... WILL COME BACK
+Purpose of this function is to order the addresses (i.e A8, A5, A101 -\> A5, A8, A101)
 
 **Line 83 - 90**
 
@@ -227,7 +227,6 @@ This function, make_id, takes a string that should be in cattell ID form and ret
 make_id tells python to search for IDs of the form (letter)(number)(decimal point)(number) (same as form 0). x_dec =
 
 .... WILL COME BACK
-
 
 ### Line 92- 94
 
@@ -241,10 +240,36 @@ This cluster of code removes 16 columns 'newid','year','id','cmpy1','facility','
 
 This data frame is then exported to pngCatIDList89.csv in the 1989 folder.
 
-### Line 114 - 117
+### Line 114 - 118
 
 This section imports text output from the OCR program.
 
 Python first reads in the 1989_OCR_Digitized.txt from the 1989 folder and assigns it to the name text_path
 
-received an error will come back to this tomorrow
+> Received an error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0x97 in position 202: invalid start byte. Talked to Jorge in the meeting and found the [error meaning](https://stackoverflow.com/questions/22216076/unicodedecodeerror-utf8-codec-cant-decode-byte-0xa5-in-position-0-invalid-s) and created a [solution](https://exerror.com/unicodedecodeerror-utf-8-codec-cant-decode-byte-0xff-in-position-0-invalid-start-byte/). Currently this change is made in line 117.
+
+### Line 120-130
+
+**Line 120- 121**
+
+This line removes the cattel user code to make identifying data easier
+
+re.sub() - returns a string where all matching occurrences of the specified pattern are replaced by the replace string.
+
+**Line 123 - 125**
+
+This cluster removes all line breaks in the text string to have more effective regex matching.
+
+-   \n is a new line. Line 124 tells python to replace all "enters" or line breaks with a space.
+
+-   \t is a tab. Line 125 tells python to replace all tabs with a space.
+
+**Line 128 - 130**
+
+This cluster extracts Cattel identifier, establishment name, and establishment address with regex.
+
+re.findall() - module is used to search for \"all\" occurrences that match a given pattern.
+
+These lines search for the identifier, establishment name, and establishment address (telephone numbers) and extracts out all the texts that fit the criteria.
+
+### 132-

@@ -155,11 +155,13 @@ I stopped at line 142 after cattLabs89 was created because the rest of the scrip
 
 ### Inputs
 
--   cattLabs89 - created and saved in the 1989 folder
+-   cattLabs89 - created in pngwork_1989.py
 
 -   OCR_Result.txt = 1989_OCR_Digitized
 
 ### Line 13-90
+
+This section is all of the helper functions that will convert the data into numbers and manipulate the data to be listed in a sequential format.
 
 **Line 13- 17**
 
@@ -190,7 +192,8 @@ Searched expressions could include .1, .10, .12, ...
 This loop is a helper function for turning facility names into a regex used to find addresses.
 
 **Line 36-46**
-his loop is a helper function to see if an ID at a certain position is the ID that should be at that position. The id_check function sees what of the three possible ID forms the ID is in and returns 0 1 2 to mark the form.
+
+This loop is a helper function to see if an ID at a certain position is the ID that should be at that position. The id_check function sees what of the three possible ID forms the ID is in and returns 0 1 2 to mark the form.
 
 The function is telling python to search for any phrase that has any letter A - Z followed by 1 to 4 numbers ranging from 0 to 9 followed by a "." and 1 to 3 numbers ranging from 0 to 9. Then for these phrases return back the marker 0. The 0 marks the IDs of the form (letter)(number)(decimal point)(number). I assume the phrases could look like A12.3, A0123.021, etc.
 
@@ -216,7 +219,7 @@ The first part of this function defies x_num, y_num, x_letter, y_letter, x_num_i
 
 -   y_num_int = turns y_num into integers
 
-the function then tells python that if x_letter = y_letterand if there is a "." in the string of x and in the string of y then construct x_dec by splitting the string when the point is found and move one space to the left (or -1) and transform the into numbers. If x_dec is equal to y_dec +1 then, good_form is true. If it is not then good_form = false.
+the function then tells python that if x_letter = y_letter and if there is a "." in the string of x and in the string of y then contruct x_dec by splitting the string when the point is found and move one space to the left (or -1) and transform the into numbers. If x_dec is equal to y_dec +1 then, good_form is true. If it is not then good_form = false.
 
 Purpose of this function is to order the addresses (i.e A8, A5, A101 -\> A5, A8, A101)
 
@@ -224,9 +227,11 @@ Purpose of this function is to order the addresses (i.e A8, A5, A101 -\> A5, A8,
 
 This function, make_id, takes a string that should be in cattell ID form and returns what would be an appropriate sequentially next id.
 
-make_id tells python to search for IDs of the form (letter)(number)(decimal point)(number) (same as form 0). x_dec =
+make_id tells python to search for IDs of the form (letter)(number)(decimal point)(number) (same as form 0).
 
-.... WILL COME BACK
+Then recreates the variable x_dec, which splits the string when the point is found and move one space to the left (or -1) and transform the into numbers.
+
+Then creates new_ID, which keeps the b values the same (in the format (a,b)) and creates a new sting of using x_dec to create the sequential list of IDs.
 
 ### Line 92- 94
 
@@ -250,6 +255,8 @@ Python first reads in the 1989_OCR_Digitized.txt from the 1989 folder and assign
 
 ### Line 120-130
 
+This section cleans up the OCR code that was imported. in the last section
+
 **Line 120- 121**
 
 This line removes the cattel user code to make identifying data easier
@@ -268,8 +275,116 @@ This cluster removes all line breaks in the text string to have more effective r
 
 This cluster extracts Cattel identifier, establishment name, and establishment address with regex.
 
-re.findall() - module is used to search for \"all\" occurrences that match a given pattern.
+re.findall() - module is used to search for "all" occurrences that match a given pattern.
 
 These lines search for the identifier, establishment name, and establishment address (telephone numbers) and extracts out all the texts that fit the criteria.
 
-### 132-
+### 132-159
+
+The section works to create the data frame id_fac.
+
+**132-139**
+
+This takes the parse data to convert establishment ids into the same format used by Buzard et at (2017) JUE paper.
+
+The cluster of code creates an empty list called data_2. Then tells python that from the extracted data, x, hold all values that checkIF_HQ function created. The says x is the fix_code function of the extracted data and the hold data.
+
+The out come is Data_2 adds x into it's data frame, this creates a list of 6098 observations.
+
+**141-145**
+
+This removes the ".Tel:" from the ending of data strings to make extracting addresses easier.
+
+Creates a new empty data frame called data_3. Then tells python to take the data, x, and substitute all ".Tel:" with nothing. Then adds this list into the dataframe.
+
+**147-154**
+
+This section extracts facility ids and remove ids, leading white space, and trailing white space from data strings
+
+First creates two blank data frames: data_ids and data_4.
+
+Then python takes the x from data_3 and in data_ids it adds x to the end of this blank list using .append() and splits the data up. Then substitutes the split data with nothing. Then takes x again and strips the data of all empty spaces before and after the data.
+
+The outcome is data_ids that hold all of the IDs and data_4 which is the data_4 which is data_3 without the extra blank spaces.
+
+**156-159**
+
+This creates a data frame that combines the IDs and the addresses.
+
+This section tells pandas to create a data frame with one column called ids which contains the list data_ids and another column called 'data_string' which has all the addresses in data_4. This data frame is called id_fac.
+
+### **162- 183**
+
+**162-180**
+
+This section checks ids and extract any that do not follow id pattern along with the last id to follow the pattern and count how many bad ones we have
+
+Creates id_hold which is a variable with only A0 inside.
+
+Then a blank data frame called creates bad_ids, a variable called bad_ids_count that has 0 inside, and a variable counter that has 0 inside.
+
+Then tells python for i in data_ids[0:100]
+
+-   counter will be counter +1 (moved over one)
+
+-   z will be the id_check function on the i data in data_ids.
+
+    if z = 0 or 1 AND check_order function is true for i and id_hold then
+
+    -   print i + x
+
+    -   print id_hold + xhold
+
+    -   id_hold will be the data i
+
+    -   print id_hold + "good"
+
+    else
+
+-   take the list called bad_ids and add the id_hold + good varibles in it.
+
+-   take the list called bad_ids and add the i data inside it
+
+-   for all of id_hold run the make_id function on it
+
+-   Then print id_hold
+
+-   then add bad_ids_count count the amount of bad ids.
+
+**182-183**
+
+Creates the data frame bad_ids_df.
+
+This tells pandas to put pad_idsin a data frame.
+
+### 185- 218
+
+**185-210**
+
+This cluster removed any special characters from the front of the data string and creates variables data_5 and data_6.
+
+This tell python to take all of x in data_4 and if x has a "-" then x = x[1:]. if x=x then print x and print counter.
+
+data_5 adds the printed x into it's data frame and counter is counter moved over one to the right.
+
+This process is repeated taking x from data_5 to create data_6
+
+**213-218**
+
+this cluster removes excess white space from the data string.
+
+creates the blank data frame data_7. Then takes x from data_6 then assigns all blank space to y. Then creates x which is uses the .join() function on y. The join() method takes all items in an iterable and joins them into one string. A string must be specified as the separator, in this case it is x.split(). the .split() function splits a string into a list. the default separator is any white space. Thus through this process all excess white space is removed and a new data frame, data_7, is created with all of x minus the extra white space.
+
+### 221-223
+
+Creates pandas data frame matching facility ids with firms name and addresses
+
+defines the variable "dictionary1" which assigns the name BuzID to the list data_ids and the name data_string to the list data_7
+
+Then creates dataFrame1 that makes dictionary 1 into a dataframe.
+
+### 225-227
+
+Saves dataFream1 to a csv.
+
+**Saved dataFrame1 to a csv file in the 1989 folder called Address_ID89.csv**

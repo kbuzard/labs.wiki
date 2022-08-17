@@ -388,3 +388,36 @@ Then creates dataFrame1 that makes dictionary 1 into a dataframe.
 Saves dataFream1 to a csv.
 
 **Saved dataFrame1 to a csv file in the 1989 folder called Address_ID89.csv**
+
+
+## C_1989.py
+
+The purpose of this script is to create the 1989 version of matched_data. That includes the variables coor_id, facility_name, user, BuzID, data_string.
+
+PngCatIDLIST89 has varibles coor_id, facility_name, user, BuzID.
+
+Address_ID89 has data-String but the variable data-String indlues the facility name with the address.
+
+This script will create a CSV that will build off of pngCatIDList89 and create a new data_string.
+
+### Trial 1
+
+I tired using his script and it half way cleaned the data. I think this script was a extra sheet to put his first attempt code at.
+
+-   File c-1989_Backup.py
+
+### Trail 2 
+
+I tried to modify C.py by adding all the relevant pieces of the Creation of Address_ID89.csv and pngCatIDList89.csv
+
+This was going very well until I realized that those two files are different sizes.
+
+-   Address_ID89.csv = 6098 observations
+
+-   pngCatIDList89.csv = 9864
+
+Next Step:
+
+-   figure out why pngCatIDList is so big and how to get it to 6098.
+
+    > ideas: something to do with headquarters.

@@ -416,8 +416,64 @@ This was going very well until I realized that those two files are different siz
 
 -   pngCatIDList89.csv = 9864
 
-Next Step:
+Final Decision: this c-1989.py and field_org.py were skipped
 
--   figure out why pngCatIDList is so big and how to get it to 6098.
+## Geocoder
 
-    > ideas: something to do with headquarters.
+The purpose of this script is to change the research lab addresses gathered and cleaned in Addresses_ID89 and turn them into coordinates in order to map them out. This will produce Geocoded-Ad1989.csv
+
+Import final CSV file created in Address_ID89.py called MatchedID89.csv
+
+### Part I: prepping MatchedID to get geocoded
+
+This section will take out the state and zip-code, so that later in the map we can filter all addresses in a state or in a zip code. 
+
+1. Create a separate column for States.
+- line 24-53 takes out common two letter acronym that are being mistaken for states such as "PO" which stands for PO boxes. This allows for only states to appear when searching for two letter acronyms. I repeated this for common instances such as "AA" which is not a state but was being filtered as one. You have to be careful with initials like "CO" which could stand for Colorado or Company. 
+- To find these filter states, run the two commands in line 24-53 and organize the results by size. 
+- To find these filter States after running both of these commands and organized by size. By fixing doubles, you will reduce the amount of "missing" states because regex gets confused when there are multiple occurrences. 
+
+> If there is a way to only catch the last instance, the command No_Doubles is not needed.
+
+2. Create a separate column for Zipcodes
+
+- this section uses regex to filter out 5 and 9 digit zip-codes. When I did this, 4 of my zip-codes accidentally too the sections of the address because the number was so long. These were fixed by hand. 
+
+3. I added the separated zip-codes and states to Matched_ID89 as columns. After this is done, the new file is exported as a csv. 
+
+### Part II: converting address into coordinates 
+
+this section will not be done in Spyder and will require access to google sheets and using the package "Google Awesome table"
+
+1. Upload or convert the file created in the last section into google sheets. 
+
+2. On the google sheet, go to the Extension tab located at the top -> Add-ons -> Get Add-ons. Then search up the package "Google Awesome Table" and add. 
+    - Google Awesome Table uses an API for google maps 
+    - It will take large amounts of Addresses and convert them into latitude and longitude Coords.
+
+3. Highlight the column called Addresses then go to extension -> Geocode with Google Awesome Table. **Do not close ~30 minutes**
+
+4. In a new column, label the column Coordinates and in the first row with a long and lat value, write =CONCATENATE(J5, ",", K5) this will combine the lat and longs created by Google Awesome table into coordinate values. 
+
+5. Make a map using google awesome table. From the map, correct the addresses that show up in different countries. these addresses are most likely showing up because the address taken out includes the parent company address that is located in a different country. I fixed these by deleted the parent company. Then using the state function check to see that each address is in its respective state. 
+
+6. wrong address can be fixed by hand by googling the address in google map and copying the coordinates. There is not a lot, in 1989 there were 18 wrong addresses and most were due to typos. 
+
+7. export to CSV. 
+
+### Part 3
+
+import the csv file created from google sheets back into Geocoder89.py and run lines 92 to 230 making sure to change all years to the correct year. 
+
+## Shapify_1989.py 
+
+The purpose of this script it to convert the geocoded csv file into a shape file. To do so, import the Geocoded-Ad89.csv and run the script changing nothing. This will produce labs1989.shp. 
+
+## MapAttempts.py 
+
+The purpose of this script is to create a map of the continental US with all addresses plotted. 
+
+The map used was map attempt 4. This produced the best map using the package Follium and pandas. This map also has a pop up feature that allows each point to have a tag with the facility name. 
+- to make this I used the file Geocoded-Ad1989.csv. 
+
+The other map that was made was to upload the shape file made in shapify.py into ArcGis. 
